@@ -1,0 +1,23 @@
+name: vep115
+
+channels:
+
+* bioconda
+* conda-forge
+* defaults
+
+dependencies:
+
+* ensembl-vep=115
+* perl
+* perl-db-file
+* perl-dbi
+* perl-json
+* perl-lwp-protocol-https
+* perl-bio-perl
+* htslib
+* samtools
+* tabix
+* bcftools
+* wget
+* curl
