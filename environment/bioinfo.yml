@@ -1,0 +1,50 @@
+name: bioinfo
+
+channels:
+
+* bioconda
+* conda-forge
+* defaults
+
+dependencies:
+
+* python=3.12
+
+# QC
+
+* fastqc
+* multiqc
+
+# Trimming
+
+* trimmomatic
+
+# Alignment
+
+* bwa
+
+# BAM processing
+
+* samtools
+
+# GATK
+
+* gatk4
+
+# Compression / indexing
+
+* htslib
+* tabix
+
+# Utilities
+
+* bcftools
+* wget
+* curl
+* unzip
+
+# Python packages
+
+* pandas
+* numpy
+* matplotlib
