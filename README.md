@@ -1,4 +1,18 @@
 # Somatic Variant Calling Pipeline for COLO829 Melanoma: From Raw FASTQ to Driver Mutation Discovery
+![GitHub](https://img.shields.io/badge/Bioinformatics-Cancer_Genomics-blue)
+
+![Workflow](https://img.shields.io/badge/Workflow-Somatic_Variant_Calling-success)
+
+![GATK](https://img.shields.io/badge/GATK-4.6.2.0-orange)
+
+![VEP](https://img.shields.io/badge/VEP-115-green)
+
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
+![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
+## Workflow Overview
+
+![Workflow](figures/workflow.png)
 
 ## Overview
 
@@ -209,6 +223,79 @@ vep \
 | Insertion    | 8     |
 
 ---
+## Quality Control
+
+### Pre-trimming QC
+
+![Pre QC](figures/pre_qc_multiqc.png)
+
+Initial FastQC and MultiQC reports were generated to assess sequencing quality, adapter contamination, GC content, and sequence duplication levels before preprocessing.
+
+---
+
+### Post-trimming QC
+
+![Post QC](figures/post_qc_multiqc.png)
+
+Post-trimming quality assessment confirmed successful adapter removal and improved read quality, ensuring reliable downstream alignment and variant calling.
+
+---
+
+## Alignment Quality Assessment
+
+### Normal Sample (COLO829BL)
+
+![Normal Flagstat](figures/flagstat_normal.png)
+
+### Tumor Sample (COLO829T)
+
+![Tumor Flagstat](figures/flagstat_tumor.png)
+
+Alignment statistics showed excellent mapping performance with approximately 100% mapping rates and ~99.8% properly paired reads in both tumor and normal samples.
+
+---
+
+## Contamination Estimation
+
+![Contamination](figures/contamination_table.png)
+
+Estimated contamination:
+
+| Sample   | Contamination |
+| -------- | ------------- |
+| COLO829T | 0.26%         |
+
+The low contamination level indicates excellent sample purity and provides confidence in downstream somatic variant calls.
+
+---
+
+## Variant Annotation Summary
+
+![VEP Summary](figures/vep_summary.png)
+
+Ensembl VEP annotation identified:
+
+| Metric               | Count |
+| -------------------- | ----- |
+| PASS Variants        | 2531  |
+| Affected Genes       | 1063  |
+| Missense Variants    | 12    |
+| Stop Gained Variants | 1     |
+
+Most variants were intronic or intergenic, while a subset affected protein-coding regions and were prioritized for biological interpretation.
+
+---
+
+## Driver Mutation Discovery
+
+### BRAF p.V600E
+
+![BRAF V600E](figures/braf_v600e.png)
+
+One of the most significant findings from this analysis was the identification of the melanoma driver mutation **BRAF p.V600E**.
+
+This mutation is a well-characterized oncogenic alteration that constitutively activates the MAPK signaling pathway and serves as an important therapeutic target in melanoma.
+
 
 ## Key Biological Finding
 

@@ -1,0 +1,39 @@
+# Conda
+
+.conda/
+conda-meta/
+
+# Python
+
+**pycache**/
+*.pyc
+
+# Temporary files
+
+*.tmp
+*.log
+
+# FastQC archives
+
+*.zip
+
+# macOS
+
+.DS_Store
+
+# Linux
+
+*~
+
+# Jupyter
+
+.ipynb_checkpoints/
+
+# Large genomics files
+
+*.bam
+*.bai
+*.sam
+*.fastq.gz
+*.vcf.gz
+*.vcf.gz.tbi
